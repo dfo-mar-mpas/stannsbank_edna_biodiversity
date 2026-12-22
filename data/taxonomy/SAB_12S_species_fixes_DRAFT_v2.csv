@@ -1,0 +1,146 @@
+species_original,common_name,n_samples_2022,n_samples_2023,n_samples_2024,n_samples_2025,suggested_action,species_new,reason,added
+Acrossocheilus paradoxus,Taiwan torrent carp,0,1,0,0,remove,,Taiwan freshwater carp,Nov 10
+Alburnus alburnus,bleak,0,2,0,0,remove,,European freshwater fish,Nov 10
+Aperioptus gracilentus,Aperioptus gracilentus,0,0,1,0,remove,,SE Asian freshwater loach,Nov 10
+Austrolebias cinereus,Austrolebias cinereus,0,1,1,0,remove,,South American freshwater killifish,Nov 10
+Barbus barbus,barbel,0,0,0,1,remove,,European freshwater barbel,Nov 17 (new in 2022/2025)
+Girella punctata,largescale blackfish,0,3,2,0,remove,,NW Pacific fish; no local relative,Nov 10
+Malapterurus tanganyikaensis,Malapterurus tanganyikaensis,0,0,1,0,remove,,African lake catfish,Nov 10
+Opsariichthys sp. 'chengtui',Opsariichthys sp. 'chengtui',0,1,0,0,remove,,Asian freshwater fish,Nov 10
+Paraplagusia japonica,black cow-tongue,0,0,2,0,remove,,Pacific tonguefish; no local relative,Nov 10
+Sillaginopodys chondropus,clubfoot sillago,0,0,1,0,remove,,Indo-Pacific fish,Nov 10
+Squalius cephalus,European chub,0,0,0,1,remove,,European freshwater chub,Nov 17 (new in 2022/2025)
+Auxis rochei,Auxis rochei,0,0,0,4,check,,"Bullet tuna; warm-water fish, unlikely this far north - check",Nov 17 (new in 2022/2025)
+Brevoortia tyrannus,Atlantic menhaden,13,0,0,0,check,,Atlantic menhaden; coastal and used as lobster bait - real or contamination?,Nov 17 (new in 2022/2025)
+Catostomus commersonii,white sucker,0,4,0,0,check,,North American FRESHWATER (white sucker) - contamination?,Nov 10
+Dactylopterus volitans,flying gurnard,0,0,1,0,check,Dactylopterus volitans,Warm-water fish; possible stray this far north - check,Nov 10
+Dentex hypselosomus,Dentex hypselosomus,0,1,7,0,check,Sparidae?,Pacific sea bream; no obvious local relative - family or remove,Nov 10
+Fundulus heteroclitus,mummichog,6,0,0,0,check,,"Mummichog; coastal salt-marsh fish, unlikely offshore - contamination?",Nov 17 (new in 2022/2025)
+Gymnelus viridis,fish doctor,1,2,3,4,check,Gymnelus viridis,Arctic fish doctor; Nick's code questions this one - check,Nov 10
+Malacoraja spinacidermis,soft skate,0,0,0,3,check,,Soft skate is a deep-water species; smooth skate (M. senta) is the common local one - check,Nov 17 (new in 2022/2025)
+Menidia menidia,Atlantic silverside,1,0,0,0,check,,"Atlantic silverside; coastal fish, unlikely offshore - check",Nov 17 (new in 2022/2025)
+Notemigonus crysoleucas,golden shiner,0,1,0,0,check,,North American FRESHWATER (golden shiner) - contamination?,Nov 10
+Perca flavescens,yellow perch,0,3,0,0,check,,North American FRESHWATER (yellow perch) - contamination?,Nov 10
+Antimora microlepis,finescale mora,0,0,0,9,swap,Antimora rostrata,Pacific flatnose; blue antimora is the only Antimora here,Nov 17 (new in 2022/2025)
+Clupea pallasii,Pacific herring,2,2,3,1,swap,Clupea harengus,Pacific herring; Atlantic herring is the only Clupea here (Nick does this swap),Nov 10
+Glyptocephalus stelleri,blackfin flounder,0,1,0,0,swap,Glyptocephalus cynoglossus,Pacific; witch flounder is the only Glyptocephalus here,Nov 10
+Glyptocephalus zachirus,Rex sole,0,41,38,0,swap,Glyptocephalus cynoglossus,Rex sole is Pacific; witch flounder is the only Glyptocephalus here,Nov 10
+Hemitripterus villosus,Hemitripterus villosus,1,0,0,0,swap,Hemitripterus americanus,NW Pacific sea raven; sea raven (H. americanus) is the only Hemitripterus here,Nov 17 (new in 2022/2025)
+Hippoglossus stenolepis,Pacific halibut,0,3,4,0,swap,Hippoglossus hippoglossus,Pacific halibut; Atlantic halibut is the only Hippoglossus here,Nov 10
+Malacoraja kreffti,Krefft's ray,0,1,5,0,swap,Malacoraja senta,NE Atlantic ray; smooth skate is the only Malacoraja here,Nov 10
+Myzopsetta proboscidea,longhead dab,0,1,0,0,swap,Myzopsetta ferruginea,Pacific; yellowtail flounder is the only Myzopsetta here,Nov 10
+Pholis crassispina,Pholis crassispina,1,9,13,0,swap,Pholis gunnellus,NW Pacific gunnel; rock gunnel is the only Pholis here,Nov 10
+Alepocephalus umbriceps,slickhead,0,0,0,2,genus,Alepocephalus sp.,Not a known NW Atlantic slickhead; local ones are A. agassizii and A. bairdii - check,Nov 17 (new in 2022/2025)
+Alosa fallax,twaite shad,0,0,2,1,genus,Alosa sp.,European shad; several local Alosa,Nov 10
+Ammodytes marinus,lesser sand-eel,0,2,1,0,genus,Ammodytes sp.,European; 2 local sand lances (Nick does this),Nov 10
+Anarhichas orientalis,Bering wolffish,0,57,0,1,genus,Anarhichas sp.,Bering wolffish is Pacific/Arctic; 3 wolffish live here (Nick swaps to northern wolffish instead) - DECIDE,Nov 10
+Artediellus pacificus,Artediellus pacificus,0,4,1,0,genus,Artediellus sp.,Pacific; 2 local hookear sculpins,Nov 10
+Careproctus cypselurus,Careproctus cypselurus,0,1,0,0,genus,Careproctus sp.,Pacific snailfish; local Careproctus exist,Nov 10
+Careproctus rotundifrons,Careproctus rotundifrons,0,0,1,0,genus,Careproctus sp.,Pacific snailfish; local Careproctus exist,Nov 10
+Coryphaenoides armatus,Coryphaenoides armatus,0,0,0,3,genus,Coryphaenoides sp.,Abyssal grenadier lives below 2000 m; roundnose grenadier (C. rupestris) is the local one,Nov 17 (new in 2022/2025)
+Gymnelus andersoni,Gymnelus andersoni,0,0,0,12,genus,Gymnelus sp.,Not a known NW Atlantic species; local fish doctor (G. viridis) is also flagged,Nov 17 (new in 2022/2025)
+Liparis fabricii,gelatinous snailfish,1,0,0,17,genus,Liparis sp.,"Gelatinous snailfish does occur here, but kept at genus like the other Liparis names",Nov 17 (new in 2022/2025)
+Liparis liparis,striped seasnail,0,12,5,0,genus,Liparis sp.,European seasnail; local Liparis exist,Nov 10
+Liparis miostomus,kokuchi-kusa snailfish,0,0,3,1,genus,Liparis sp.,Japanese snailfish; local Liparis exist,Nov 10
+Liparis montagui,Montagu's sea snail,1,0,0,0,genus,Liparis sp.,Montagu's seasnail is NE Atlantic; local Liparis exist,Nov 17 (new in 2022/2025)
+Lycenchelys tohokuensis,Lycenchelys tohokuensis,0,0,0,1,genus,Lycenchelys sp.,Japanese eelpout; local wolf eelpout (L. verrillii),Nov 17 (new in 2022/2025)
+Poromitra oscitans,yawning,0,1,0,0,genus,Poromitra sp.,Pacific ridgehead; Atlantic Poromitra exist,Nov 10
+Salvelinus leucomaenis japonicus,Salvelinus leucomaenis japonicus,0,1,0,0,genus,Salvelinus sp.,Japanese char; local chars/brook trout exist,Nov 10
+Sebastes baramenuke,Sebastes baramenuke,1,0,0,1,genus,Sebastes sp.,Japanese rockfish; 2 local redfish,Nov 17 (new in 2022/2025)
+Sebastes viviparus,Norway redfish,1,1,0,0,genus,Sebastes sp.,European redfish; 2 local redfish (Nick does this),Nov 10
+Thunnus obesus,bigeye tuna,0,0,0,4,genus,Thunnus sp.,Bigeye tuna is mostly warmer water; Atlantic bluefin is the common local tuna,Nov 17 (new in 2022/2025)
+Triglops forficatus,scissortail sculpin,0,1,0,0,genus,Triglops sp.,Pacific sculpin; local Triglops exist,Nov 10
+Acanthopsetta nadeshnyi,scale-eye plaice,0,1,1,0,family,Pleuronectidae,Pacific flounder; no local Acanthopsetta,Nov 10
+Cololabis saira,Pacific saury,0,18,3,0,family,Scomberesocidae,Pacific saury; Atlantic saury is the local member of the family,Nov 10
+Microstomus achne,slime flounder,0,1,1,0,family,Pleuronectidae,Pacific flounder; no NW Atlantic Microstomus,Nov 10
+Microstomus kitt,lemon sole,0,2,1,1,family,Pleuronectidae,European lemon sole; no NW Atlantic Microstomus,Nov 10
+Platichthys stellatus,starry flounder,0,0,0,3,family,Pleuronectidae,Starry flounder is Pacific; no NW Atlantic Platichthys,Nov 17 (new in 2022/2025)
+Stenella longirostris,spinner dolphin,0,0,0,2,family,Delphinidae,Spinner dolphin is tropical; 12S may not separate local Stenella/Delphinus dolphins,Nov 17 (new in 2022/2025)
+Lagenorhynchus acutus,Atlantic white-sided dolphin,6,6,26,0,rename,Leucopleurus acutus,WoRMS accepted name,Nov 10
+Leucoraja erinacea,little skate,0,0,1,0,rename,Leucoraja erinaceus,WoRMS accepted name,Nov 10
+Notoscopelus elongatus kroyeri,Notoscopelus elongatus kroyeri,1,0,0,3,rename,Notoscopelus kroyeri,Lanternfish; WoRMS accepted name,Nov 17 (new in 2022/2025)
+Physeter catodon,sperm whale,0,0,0,1,rename,Physeter macrocephalus,Sperm whale; WoRMS accepted name,Nov 17 (new in 2022/2025)
+Alepisaurus ferox,longnose lancetfish,1,0,0,0,keep,Alepisaurus ferox,Longnose lancetfish; occurs offshore in the NW Atlantic,Nov 17 (new in 2022/2025)
+Alopias vulpinus,thresher shark,0,0,1,0,keep,Alopias vulpinus,,Nov 10
+Alosa aestivalis,blueback shad,0,6,2,1,keep,Alosa aestivalis,,Nov 10
+Alosa pseudoharengus,alewife,0,2,1,20,keep,Alosa pseudoharengus,,Nov 10
+Amblyraja radiata,thorny skate,0,20,21,10,keep,Amblyraja radiata,,Nov 10
+Ammodytes americanus,American sand lance,1,27,18,23,keep,Ammodytes americanus,,Nov 10
+Ammodytes dubius,northern sand lance,2,38,20,17,keep,Ammodytes dubius,,Nov 10
+Anarhichas denticulatus,northern wolffish,1,71,73,74,keep,Anarhichas denticulatus,,Nov 10
+Anisarchus medius,stout eelblenny,0,1,0,2,keep,Anisarchus medius,,Nov 10
+Argentina silus,greater argentine,0,0,0,3,keep,Argentina silus,Greater argentine; NW Atlantic,Nov 17 (new in 2022/2025)
+Artediellus atlanticus,Atlantic hookear sculpin,0,1,0,3,keep,Artediellus atlanticus,,Nov 10
+Artediellus uncinatus,Arctic hookear sculpin,0,1,1,0,keep,Artediellus uncinatus,,Nov 10
+Aspidophoroides monopterygius,Aspidophoroides monopterygius,0,2,1,2,keep,Aspidophoroides monopterygius,,Nov 10
+Balaenoptera acutorostrata,minke whale,0,17,23,5,keep,Balaenoptera acutorostrata,,Nov 10
+Balaenoptera musculus,Blue whale,0,8,0,1,keep,Balaenoptera musculus,,Nov 10
+Balaenoptera physalus,Fin whale,0,12,3,0,keep,Balaenoptera physalus,,Nov 10
+Benthosema glaciale,Benthosema glaciale,0,0,1,0,keep,Benthosema glaciale,,Nov 10
+Brosme brosme,Brosme brosme,0,0,0,1,keep,Brosme brosme,Cusk; NW Atlantic,Nov 17 (new in 2022/2025)
+Carcharodon carcharias,great white shark,0,1,1,0,keep,Carcharodon carcharias,,Nov 10
+Centroscyllium fabricii,black dogfish,0,0,1,0,keep,Centroscyllium fabricii,,Nov 10
+Cetorhinus maximus,Cetorhinus maximus,0,10,12,8,keep,Cetorhinus maximus,,Nov 10
+Clupea harengus,Atlantic herring,7,86,81,73,keep,Clupea harengus,,Nov 10
+Cryptacanthodes maculatus,wrymouth,0,0,3,0,keep,Cryptacanthodes maculatus,,Nov 10
+Cyclothone microdon,veiled anglemouth,0,1,0,0,keep,Cyclothone microdon,,Nov 10
+Delphinus delphis,saddleback dolphin,2,3,4,0,keep,Delphinus delphis,,Nov 10
+Enchelyopus cimbrius,fourbeard rockling,7,8,13,17,keep,Enchelyopus cimbrius,,Nov 10
+Eubalaena glacialis,North Atlantic right whale,0,1,0,0,keep,Eubalaena glacialis,,Nov 10
+Eumesogrammus praecisus,fourline snakeblenny,0,12,15,18,keep,Eumesogrammus praecisus,,Nov 10
+Eumicrotremus spinosus,Atlantic spiny lumpsucker,0,0,3,2,keep,Eumicrotremus spinosus,,Nov 10
+Gadus morhua,Atlantic cod,0,81,83,76,keep,Gadus morhua,,Nov 10
+Gasterosteus aculeatus,three-spined stickleback,0,0,1,0,keep,Gasterosteus aculeatus,,Nov 10
+Globicephala melas,long-finned pilot whale,0,4,6,0,keep,Globicephala melas,,Nov 10
+Glyptocephalus cynoglossus,witch,1,0,0,54,keep,Glyptocephalus cynoglossus,Witch flounder; NW Atlantic,Nov 17 (new in 2022/2025)
+Gymnocanthus tricuspis,Arctic staghorn sculpin,0,11,14,7,keep,Gymnocanthus tricuspis,,Nov 10
+Hemitripterus americanus,sea raven,2,33,23,7,keep,Hemitripterus americanus,,Nov 10
+Hippoglossoides platessoides,American plaice,0,48,49,50,keep,Hippoglossoides platessoides,,Nov 10
+Hippoglossus hippoglossus,Atlantic halibut,0,0,0,3,keep,Hippoglossus hippoglossus,Atlantic halibut,Nov 17 (new in 2022/2025)
+Hydrolagus affinis,small-eyed rabbitfish,0,3,0,0,keep,Hydrolagus affinis,,Nov 10
+Isurus oxyrinchus,shortfin mako shark,0,1,0,0,keep,Isurus oxyrinchus,,Nov 10
+Lagenorhynchus albirostris,white-beaked dolphin,0,0,0,1,keep,Lagenorhynchus albirostris,White-beaked dolphin; NW Atlantic,Nov 17 (new in 2022/2025)
+Lamna nasus,Lamna nasus,0,2,6,3,keep,Lamna nasus,,Nov 10
+Leptoclinus maculatus,Leptoclinus maculatus,0,1,3,6,keep,Leptoclinus maculatus,,Nov 10
+Liparis gibbus,variegated snailfish,0,1,3,14,keep,Liparis gibbus,,Nov 10
+Lophius americanus,American angler,0,1,2,3,keep,Lophius americanus,,Nov 10
+Lumpenus lampretaeformis,snakeblenny,1,3,7,13,keep,Lumpenus lampretaeformis,,Nov 10
+Lycodes esmarkii,greater eelpout,0,0,6,0,keep,Lycodes esmarkii,,Nov 10
+Lycodes lavalaei,Laval's eelpout,2,2,4,2,keep,Lycodes lavalaei,,Nov 10
+Lycodes terraenovae,Newfoundland eelpout,0,0,0,1,keep,Lycodes terraenovae,Newfoundland eelpout; NW Atlantic,Nov 17 (new in 2022/2025)
+Lycodes vahlii,Vahl's eelpout,0,0,1,3,keep,Lycodes vahlii,,Nov 10
+Mallotus villosus,capelin,2,5,7,25,keep,Mallotus villosus,,Nov 10
+Megaptera novaeangliae,humpback whale,0,4,2,0,keep,Megaptera novaeangliae,,Nov 10
+Melanogrammus aeglefinus,haddock,0,0,1,5,keep,Melanogrammus aeglefinus,,Nov 10
+Melanostigma atlanticum,Melanostigma atlanticum,0,0,0,1,keep,Melanostigma atlanticum,Atlantic soft pout; NW Atlantic,Nov 17 (new in 2022/2025)
+Merluccius bilinearis,silver hake,0,10,14,21,keep,Merluccius bilinearis,,Nov 10
+Microgadus tomcod,Atlantic tomcod,2,0,1,0,keep,Microgadus tomcod,,Nov 10
+Mola mola,ocean sunfish,0,0,2,0,keep,Mola mola,,Nov 10
+Myoxocephalus octodecemspinosus,longhorn sculpin,0,8,11,6,keep,Myoxocephalus octodecemspinosus,,Nov 10
+Myoxocephalus scorpius,shorthorn sculpin,1,33,43,41,keep,Myoxocephalus scorpius,,Nov 10
+Myzopsetta ferruginea,yellowtail flounder,0,12,11,1,keep,Myzopsetta ferruginea,,Nov 10
+Nezumia bairdii,marlin-spike grenadier,0,0,0,6,keep,Nezumia bairdii,Marlin-spike grenadier; NW Atlantic,Nov 17 (new in 2022/2025)
+Osmerus mordax,rainbow smelt,0,2,3,0,keep,Osmerus mordax,,Nov 10
+Paralepididae sp.,Paralepididae sp.,1,0,4,9,keep,Paralepididae sp.,,Nov 10
+Phocoena phocoena,harbor porpoise,0,8,8,27,keep,Phocoena phocoena,,Nov 10
+Pholis gunnellus,rock gunnel,1,0,0,15,keep,Pholis gunnellus,Rock gunnel; NW Atlantic,Nov 17 (new in 2022/2025)
+Phycis chesteri,Phycis chesteri,0,0,1,0,keep,Phycis chesteri,,Nov 10
+Pollachius virens,saithe,0,18,10,2,keep,Pollachius virens,,Nov 10
+Prionace glauca,blue shark,0,0,1,0,keep,Prionace glauca,,Nov 10
+Protomyctophum arcticum,Arctic telescope,0,0,0,1,keep,Protomyctophum arcticum,Arctic telescope lanternfish; N Atlantic,Nov 17 (new in 2022/2025)
+Pseudopleuronectes americanus,winter flounder,0,26,9,0,keep,Pseudopleuronectes americanus,,Nov 10
+Reinhardtius hippoglossoides,Greenland flounder,10,0,1,0,keep,Reinhardtius hippoglossoides,,Nov 10
+Salmo salar,Atlantic salmon,0,1,0,2,keep,Salmo salar,,Nov 10
+Scomber scombrus,Atlantic mackerel,17,38,29,49,keep,Scomber scombrus,,Nov 10
+Scomberesox saurus,Scomberesox saurus,0,0,0,1,keep,Scomberesox saurus,Atlantic saury,Nov 17 (new in 2022/2025)
+Sebastes fasciatus,Acadian redfish,10,31,38,32,keep,Sebastes fasciatus,,Nov 10
+Sebastes mentella,deepwater redfish,2,1,5,13,keep,Sebastes mentella,,Nov 10
+Stichaeus punctatus,Arctic shanny,0,2,9,2,keep,Stichaeus punctatus,,Nov 10
+Synaphobranchus kaupii,Kaup's arrowtooth eel,0,0,0,7,keep,Synaphobranchus kaupii,Kaup's arrowtooth eel; NW Atlantic slope,Nov 17 (new in 2022/2025)
+Tautogolabrus adspersus,cunner,2,28,27,46,keep,Tautogolabrus adspersus,,Nov 10
+Thunnus thynnus,Atlantic bluefin tuna,0,5,7,0,keep,Thunnus thynnus,,Nov 10
+Triglops murrayi,moustache sculpin,0,37,48,53,keep,Triglops murrayi,,Nov 10
+Tursiops truncatus,common bottlenose dolphin,2,3,0,0,keep,Tursiops truncatus,,Nov 10
+Urophycis tenuis,white hake,2,3,4,1,keep,Urophycis tenuis,,Nov 10
+Xiphias gladius,swordfish,0,0,1,0,keep,Xiphias gladius,,Nov 10
+Zoarces americanus,ocean pout,0,12,19,17,keep,Zoarces americanus,,Nov 10
