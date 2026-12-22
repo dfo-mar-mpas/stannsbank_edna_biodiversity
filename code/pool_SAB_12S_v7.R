@@ -311,7 +311,7 @@ readme <- c(
   paste0("4. ASVs with fewer than ", min_reads + 1, " reads in a replicate removed (after blank subtraction)"),
   "5. Top BLAST hit per ASV only; > 97.9 % match to bony fishes (2026: ray-finned fishes), whales & dolphins, sharks & rays or chimaeras",
   "6. ASVs with the same species name added together; years are pooled by species, not ASV (each run was cut to a different length)",
-  "7. 2025 uses the ShorterTruncation version (see check_SAB2025_12S_truncation.R)",
+  "7. 2025 uses the ShorterTruncation version of the 2025 12S run",
   "",
   "NOTES",
   "- Species names are the BLAST names as they are. The suggested fixes (sheet 'Species name fixes') are NOT applied yet",

@@ -80,13 +80,13 @@ if (file.exists(asv_file)) {
               pid_2024         = paste(unique(round(percentID[year == 2024], 1)), collapse = " / "),
               name_2023_2025   = paste(unique(taxon_this_year[year != 2024]), collapse = " / "),
               pid_2023_2025    = paste(unique(round(percentID[year != 2024], 1)), collapse = " / "),
-              name_used_in_v6  = first(taxon),
+              name_used_now  = first(taxon),
               samples_all_years = sum(n_samples),
               .groups = "drop") %>%
     arrange(desc(samples_all_years))
 
   pairs <- name_diff %>%
-    group_by(name_2024, name_2023_2025, name_used_in_v6) %>%
+    group_by(name_2024, name_2023_2025, name_used_now) %>%
     summarise(ASVs = n(), samples = sum(samples_all_years), .groups = "drop") %>%
     arrange(desc(samples))
 
@@ -102,7 +102,7 @@ if (file.exists(asv_file)) {
            pnew = map_dbl(str_split(pid_2023_2025, " / "), ~ max(as.numeric(.x)))) %>%
     group_by(name_2024, name_2023_2025) %>%
     summarise(`% match 2024` = max(p24), `% match 2023/2025` = max(pnew),
-              `Name we use now` = paste(unique(name_used_in_v6), collapse = " / "),
+              `Name we use now` = paste(unique(name_used_now), collapse = " / "),
               Samples = sum(samples_all_years), .groups = "drop") %>%
     mutate(closer = `% match 2023/2025` > `% match 2024` + 0.05,
            u24 = unnamed(name_2024), unew = unnamed(name_2023_2025),
@@ -122,7 +122,7 @@ if (file.exists(asv_file)) {
       file.path(out_dir, "GenBank_check_name_differences_SIMPLE.csv"), "\n")
   print(count(simple, `Why they differ`, wt = Samples, name = "samples"))
 } else {
-  cat("\n(Part 3 skipped: run pool_SAB_COI_v6.R first to make", asv_file, ")\n")
+  cat("\n(Part 3 skipped: run pool_SAB_COI_v8.R first to make", asv_file, ")\n")
 }
 
 cat("\nSaved in", out_dir, ": GenBank_check_*.csv and GenBank_check_newer_entries.png\n")

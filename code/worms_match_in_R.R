@@ -103,4 +103,4 @@ openxlsx::write.xlsx(out, out_file)
 
 cat("\nSaved", out_file, "\n")
 print(count(out, `Match type`))
-cat("\nNow run pool_SAB_COI_v7.R again.\n")
+cat("\nNow run pool_SAB_COI_v8.R again.\n")
