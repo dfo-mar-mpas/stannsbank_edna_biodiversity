@@ -22,8 +22,8 @@ invert_groups <- c(
   "bryozoans", "brachiopods", "sponges", "tunicates")
 
 #sample information (same as the 12S script)
-coords <- read.csv("data/All_eDNA_coordiantes_2019-2026.csv") %>%
-  filter(MCA == "SAB", !is.na(materialSampleID)) %>%
+coords <- read.csv("data/SAB_eDNA_AllSamplesCoordinates_2022-2026.csv") %>%
+  filter(!is.na(materialSampleID)) %>%
   mutate(sample = case_when(
     str_detect(materialSampleID, "^SAB24_EDNA_") ~ str_replace_all(materialSampleID, "_", "-"),
     str_detect(materialSampleID, "^SAB24_AZMP_") ~
@@ -34,8 +34,7 @@ coords <- read.csv("data/All_eDNA_coordiantes_2019-2026.csv") %>%
                           str_detect(sample, "^PER25")            ~ 2025)) %>%
   transmute(sample, year, station = samplingStation, date = eventDate)
 
-habitat <- read_excel("eDNA_grped_by_habitat_with_summary_table.xlsx",
-                      sheet = "sab_edna_meta_processed") %>%
+habitat <- read.csv("output/sab_edna_meta_processed.csv") %>%
   transmute(year, station = samplingStation, lat, lon, benthoscape = class, bank) %>%
   distinct(year, station, .keep_all = TRUE) %>%
   mutate(benthoscape = if_else(is.na(benthoscape) | benthoscape == "NA", "Not mapped", benthoscape),
@@ -180,26 +179,16 @@ process_year <- function(yr, asv_file, blast_file, fasta_file) {
 }
 
 #run each year
-#some BLAST files have the year in the name, some don't
-first_found <- function(...) {
-  f <- c(...)
-  hit <- f[file.exists(f)]
-  if (length(hit) == 0) NA_character_ else hit[1]
-}
-
 years <- list(
-  list(2023, "data/2023Perley/SAB/Leray/SAB2023_COI_feature_table_export.tsv",
-             first_found("data/2023Perley/SAB/Leray/2023COIblast_5results.tsv",
-                         "data/2023Perley/SAB/Leray/COIblast_5results.tsv"),
-             "data/2023Perley/SAB/Leray/dna-sequences.fasta"),
-  list(2024, "data/2024Perley/COI/SAB2024_COI_feature_table_export.tsv",
-             first_found("data/2024Perley/COI/COIblast_5results.tsv",
-                         "data/2024Perley/COI/2024COIblast_5results.tsv"),
-             "data/2024Perley/COI/dna-sequences.fasta"),
-  list(2025, "data/2025Perley/Leray/SAB2025_COI_feature_table_export.tsv",
-             first_found("data/2025Perley/Leray/2025COIblast_5results.tsv",
-                         "data/2025Perley/Leray/COIblast_5results.tsv"),
-             "data/2025Perley/Leray/dna-sequences.fasta"))
+  list(2023, "data/2023/Leray/SAB2023_COI_feature_table_export.tsv",
+             "data/2023/Leray/2023COIblast_5results.tsv",
+             "data/2023/Leray/dna-sequences.fasta"),
+  list(2024, "data/2024/COI/SAB2024_COI_feature_table_export.tsv",
+             "data/2024/COI/2024COIblast_5results.tsv",
+             "data/2024/COI/dna-sequences.fasta"),
+  list(2025, "data/2025/Leray/SAB2025_COI_feature_table_export.tsv",
+             "data/2025/Leray/2025COIblast_5results.tsv",
+             "data/2025/Leray/dna-sequences.fasta"))
 
 #use the re-BLAST (all years, one GenBank) if it exists
 blast_rerun <- "data/BLAST_rerun/COIblast_5results_rerun.tsv"

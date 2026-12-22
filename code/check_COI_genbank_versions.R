@@ -4,14 +4,10 @@
 library(tidyverse)
 options(width = 200)
 
-first_found <- function(...) { f <- c(...); f[file.exists(f)][1] }
 blast_files <- c(
-  `2023` = first_found("data/2023Perley/SAB/Leray/2023COIblast_5results.tsv",
-                       "data/2023Perley/SAB/Leray/COIblast_5results.tsv"),
-  `2024` = first_found("data/2024Perley/COI/COIblast_5results.tsv",
-                       "data/2024Perley/COI/2024COIblast_5results.tsv"),
-  `2025` = first_found("data/2025Perley/Leray/2025COIblast_5results.tsv",
-                       "data/2025Perley/Leray/COIblast_5results.tsv"))
+  `2023` = "data/2023/Leray/2023COIblast_5results.tsv",
+  `2024` = "data/2024/COI/2024COIblast_5results.tsv",
+  `2025` = "data/2025/Leray/2025COIblast_5results.tsv")
 out_dir <- "output/COI"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 

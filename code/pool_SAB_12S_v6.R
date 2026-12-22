@@ -8,9 +8,9 @@ fish_groups <- c("bony fishes", "whales & dolphins", "sharks & rays", "chimaeras
 
 #sample information for all years
 
-#station, date and coordinates for every SAB sample (Nick's file)
-coords <- read.csv("data/All_eDNA_coordiantes_2019-2026.csv") %>%
-  filter(MCA == "SAB", !is.na(materialSampleID)) %>%
+#station, date and coordinates for every SAB sample
+coords <- read.csv("data/SAB_eDNA_AllSamplesCoordinates_2022-2026.csv") %>%
+  filter(!is.na(materialSampleID)) %>%
   mutate(sample = case_when(
     #2024 names in this file use "_" instead of "-"
     str_detect(materialSampleID, "^SAB24_EDNA_") ~ str_replace_all(materialSampleID, "_", "-"),
@@ -28,14 +28,13 @@ coords <- read.csv("data/All_eDNA_coordiantes_2019-2026.csv") %>%
 #(coordinates come from the habitat file; 2023 lat/lon are merged in this one)
 
 #2022 metadata: bottom, surface or blank
-meta22 <- read.delim("data/2022Data/SAB/2022-sample-metadata_SABonly.tsv", check.names = FALSE) %>%
+meta22 <- read.delim("data/2022/2022-sample-metadata_SABonly.tsv", check.names = FALSE) %>%
   filter(!startsWith(`sample-id`, "#")) %>%
   transmute(sample = `sample-id`, layer = surface)
 #"BLANK" = field blank, "Blank" = extraction/PCR blanks (Sample-80 to 83)
 
-#coordinates, benthoscape class and bank for each station (proposal Table 1 file)
-habitat <- read_excel("eDNA_grped_by_habitat_with_summary_table.xlsx",
-                      sheet = "sab_edna_meta_processed") %>%
+#coordinates, benthoscape class and bank for each station (from sab_benthoscape.R)
+habitat <- read.csv("output/sab_edna_meta_processed.csv") %>%
   transmute(year, station = samplingStation, lat, lon, benthoscape = class, bank) %>%
   distinct(year, station, .keep_all = TRUE) %>%
   mutate(benthoscape = if_else(is.na(benthoscape) | benthoscape == "NA", "Not mapped", benthoscape),
@@ -84,8 +83,7 @@ process_year <- function(yr, asv_file, blast_file, fasta_file, lab_blanks) {
   kept         <- setdiff(sab_in_run, c(field_in_run, other_in_run))
   cat(yr, ": ", length(kept), " SAB samples kept\n", sep = "")
   if (length(kept) == 0)
-    stop("No ", yr, " samples matched data/All_eDNA_coordiantes_2019-2026.csv. ",
-         "Your copy of that file may be older than the ", yr, " data - re-download it from Nick's GitHub.")
+    stop("No ", yr, " samples matched data/SAB_eDNA_AllSamplesCoordinates_2022-2026.csv.")
 
   #blank subtraction (He et al. 2022)
   blank_max <- apply(asv[, lab_blanks, drop = FALSE], 1, max)
@@ -139,22 +137,22 @@ process_year <- function(yr, asv_file, blast_file, fasta_file, lab_blanks) {
 #run each year
 eneg <- function(file) grep("ENEG", names(read_asv_table(file)), value = TRUE)
 
-f22 <- "data/2022Data/SAB/MiFishU/SAB2022_12S_feature_table_export.tsv"
-f23 <- "data/2023Perley/SAB/MiFishU/SAB2023_12S_feature_table_export.tsv"
-f24 <- "data/2024Perley/12S/denoised/SAB2024_12S_filtered_table_biom/SAB2024_12S_feature_table_export.tsv"
-f25 <- "data/2025Perley/12S/ShorterTruncation/SAB2025_12S_feature_table_export.tsv"
+f22 <- "data/2022/MiFishU/SAB2022_12S_feature_table_export.tsv"
+f23 <- "data/2023/MiFishU/SAB2023_12S_feature_table_export.tsv"
+f24 <- "data/2024/12S/denoised/SAB2024_12S_feature_table_export.tsv"
+f25 <- "data/2025/12S/ShorterTruncation/SAB2025_12S_feature_table_export.tsv"
 
-r22 <- process_year(2022, f22, "data/2022Data/SAB/MiFishU/12Sblast_1results.tsv",
-                    "data/2022Data/SAB/MiFishU/dna-sequences.fasta",
+r22 <- process_year(2022, f22, "data/2022/MiFishU/12Sblast_1results.tsv",
+                    "data/2022/MiFishU/dna-sequences.fasta",
                     lab_blanks = meta22$sample[meta22$layer == "Blank"])
-r23 <- process_year(2023, f23, "data/2023Perley/SAB/MiFishU/12Sblast_results.tsv",
-                    "data/2023Perley/SAB/MiFishU/dna-sequences.fasta",
+r23 <- process_year(2023, f23, "data/2023/MiFishU/12Sblast_results.tsv",
+                    "data/2023/MiFishU/dna-sequences.fasta",
                     lab_blanks = eneg(f23))
-r24 <- process_year(2024, f24, "data/2024Perley/12S/denoised/12Sblast_1results.tsv",
-                    "data/2024Perley/12S/denoised/dna-sequences.fasta",
+r24 <- process_year(2024, f24, "data/2024/12S/denoised/12Sblast_1results.tsv",
+                    "data/2024/12S/denoised/dna-sequences.fasta",
                     lab_blanks = eneg(f24))
-r25 <- process_year(2025, f25, "data/2025Perley/12S/ShorterTruncation/12Sblast_results.tsv",
-                    "data/2025Perley/12S/ShorterTruncation/dna-sequences.fasta",
+r25 <- process_year(2025, f25, "data/2025/12S/ShorterTruncation/12Sblast_results.tsv",
+                    "data/2025/12S/ShorterTruncation/dna-sequences.fasta",
                     lab_blanks = eneg(f25))
 
 all_years <- list(r22, r23, r24, r25)
@@ -189,7 +187,7 @@ species_by_year <- pooled_long %>%
          n_years = rowSums(across(starts_with("n_samples_20")) > 0))
 
 #WoRMS taxonomy (Tim's match, Nov 17)
-worms <- read_excel("12s_species_matched.xls")
+worms <- read_excel("data/taxonomy/12s_species_matched.xls")
 names(worms)[1] <- "species" #names sent to WoRMS
 worms <- worms %>%
   transmute(species, worms_match = `Match type`, AphiaID = AphiaID_accepted,
@@ -209,7 +207,7 @@ worms <- worms %>%
     by = "species")
 
 #species-fix table (draft) - shown, not applied
-fixes <- read.csv("SAB_12S_species_fixes_DRAFT_v2.csv")
+fixes <- read.csv("data/taxonomy/SAB_12S_species_fixes_DRAFT_v2.csv")
 
 species_by_year <- species_by_year %>%
   left_join(worms %>% select(species, class, order, family, worms_accepted_name), by = "species") %>%
@@ -258,12 +256,15 @@ print(species_by_year %>% filter(is.na(class)) %>% pull(species))
 cat("\nASVs kept per year:\n")
 print(count(asv_info, year))
 
-write.csv(pooled_long,      "SAB_12S_pooled_long.csv",      row.names = FALSE)
-write.csv(samples,          "SAB_12S_pooled_samples.csv",   row.names = FALSE)
-write.csv(species_by_year,  "SAB_12S_species_by_year.csv",  row.names = FALSE)
-write.csv(cleaning_summary, "SAB_12S_cleaning_summary.csv", row.names = FALSE)
-write.csv(asv_info,         "SAB_12S_ASVs.csv",             row.names = FALSE)
-write.csv(asv_long,         "SAB_12S_ASV_long.csv",         row.names = FALSE)
+#save the outputs
+out_dir <- "output/12S"
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
+write.csv(pooled_long,      file.path(out_dir, "SAB_12S_pooled_long.csv"),      row.names = FALSE)
+write.csv(samples,          file.path(out_dir, "SAB_12S_pooled_samples.csv"),   row.names = FALSE)
+write.csv(species_by_year,  file.path(out_dir, "SAB_12S_species_by_year.csv"),  row.names = FALSE)
+write.csv(cleaning_summary, file.path(out_dir, "SAB_12S_cleaning_summary.csv"), row.names = FALSE)
+write.csv(asv_info,         file.path(out_dir, "SAB_12S_ASVs.csv"),             row.names = FALSE)
+write.csv(asv_long,         file.path(out_dir, "SAB_12S_ASV_long.csv"),         row.names = FALSE)
 
 #Excel file
 library(openxlsx)
@@ -343,5 +344,5 @@ add_sheet("All detections",     pooled_long, freeze_cols = 3)
 add_sheet("ASVs",               asv_info, freeze_cols = 3)
 add_sheet("ASV detections",     asv_long, freeze_cols = 3)
 
-saveWorkbook(wb, "SAB_12S_pooled_2022-2025.xlsx", overwrite = TRUE)
-cat("\nSaved: SAB_12S_pooled_2022-2025.xlsx\n")
+saveWorkbook(wb, file.path(out_dir, "SAB_12S_pooled_2022-2025.xlsx"), overwrite = TRUE)
+cat("\nSaved:", file.path(out_dir, "SAB_12S_pooled_2022-2025.xlsx"), "\n")

@@ -5,10 +5,11 @@ library(tidyverse)
 library(vegan)
 
 while (sink.number() > 0) sink() #close any old results file
-sink("SAB_12S_analysis_results.txt", split = TRUE) #also save printed output
+out_dir <- "output/12S"
+sink(file.path(out_dir, "SAB_12S_analysis_results.txt"), split = TRUE) #also save printed output
 
 #data: drop 2022, apply the species fixes
-fixes <- read.csv("SAB_12S_species_fixes_DRAFT_v2.csv") %>%
+fixes <- read.csv("data/taxonomy/SAB_12S_species_fixes_DRAFT_v2.csv") %>%
   select(species = species_original, suggested_action, species_new)
 
 apply_fixes <- function(d) {
@@ -20,7 +21,7 @@ apply_fixes <- function(d) {
                            species_new, species))
 }
 
-pooled <- read.csv("SAB_12S_pooled_long.csv")
+pooled <- read.csv(file.path(out_dir, "SAB_12S_pooled_long.csv"))
 
 #2022: supplementary species list only
 supp22 <- pooled %>%
@@ -29,7 +30,7 @@ supp22 <- pooled %>%
   group_by(taxon) %>%
   summarise(n_samples_2022 = n_distinct(sample), .groups = "drop") %>%
   arrange(desc(n_samples_2022))
-write.csv(supp22, "SAB_12S_2022_supplementary_species.csv", row.names = FALSE)
+write.csv(supp22, file.path(out_dir, "SAB_12S_2022_supplementary_species.csv"), row.names = FALSE)
 
 long <- pooled %>%
   filter(year != 2022) %>%
@@ -38,11 +39,11 @@ long <- pooled %>%
   summarise(reads = sum(reads), .groups = "drop")
 
 #sample depths
-m23 <- read.delim("data/2023Perley/SAB/2023SAB_metadata.tsv", check.names = FALSE) %>%
+m23 <- read.delim("data/2023/2023SAB_metadata.tsv", check.names = FALSE) %>%
   filter(!startsWith(`sample-id`, "#"))
-g24 <- read.csv("data/2024Perley/GOTeDNA_SAB_Sampling_2024_Metadata.csv", fileEncoding = "latin1") %>%
+g24 <- read.csv("data/2024/GOTeDNA_SAB_Sampling_2024_Metadata.csv", fileEncoding = "latin1") %>%
   filter(!is.na(eDNA_Tube), eDNA_Tube != "")
-s25 <- read.csv("data/2025Perley/eDNA_Sampling_2025.csv", fileEncoding = "latin1") %>%
+s25 <- read.csv("data/2025/eDNA_Sampling_2025.csv", fileEncoding = "latin1") %>%
   filter(startsWith(eDNATube, "PER25"))
 
 depths <- bind_rows(
@@ -55,7 +56,7 @@ depths <- bind_rows(
                            suppressWarnings(as.numeric(s25$Sounding))))) %>%
   distinct(sample, .keep_all = TRUE)
 
-samples <- read.csv("SAB_12S_pooled_samples.csv") %>%
+samples <- read.csv(file.path(out_dir, "SAB_12S_pooled_samples.csv")) %>%
   filter(year != 2022) %>%
   left_join(depths, by = "sample")
 
@@ -96,7 +97,7 @@ coverage <- info %>%
 
 cat("\n===== 1. STATIONS per benthoscape and year =====\n")
 print(as.data.frame(coverage), row.names = FALSE)
-write.csv(coverage, "SAB_12S_coverage_stations.csv", row.names = FALSE)
+write.csv(coverage, file.path(out_dir, "SAB_12S_coverage_stations.csv"), row.names = FALSE)
 
 #richness per station
 cat("\n===== 2. RICHNESS (species per station) =====\n")
@@ -116,9 +117,9 @@ p_rich <- ggplot(info, aes(x = benthoscape, y = richness, fill = year)) +
   labs(title = "SAB 12S eDNA - fish species per station",
        x = NULL, y = "Species per station", fill = "Year") +
   theme_bw()
-ggsave("SAB_12S_richness_benthoscape.png", p_rich, width = 8, height = 6, dpi = 300)
+ggsave(file.path(out_dir, "SAB_12S_richness_benthoscape.png"), p_rich, width = 8, height = 6, dpi = 300)
 
-write.csv(info, "SAB_12S_station_richness.csv", row.names = FALSE)
+write.csv(info, file.path(out_dir, "SAB_12S_station_richness.csv"), row.names = FALSE)
 
 #species accumulation per year
 set.seed(1)
@@ -134,7 +135,7 @@ p_sac <- ggplot(sac_df, aes(stations, species, colour = year, fill = year)) +
   labs(title = "SAB 12S eDNA - species accumulation by year",
        x = "Stations sampled", y = "Species detected", colour = "Year", fill = "Year") +
   theme_bw()
-ggsave("SAB_12S_species_accumulation.png", p_sac, width = 7, height = 5, dpi = 300)
+ggsave(file.path(out_dir, "SAB_12S_species_accumulation.png"), p_sac, width = 7, height = 5, dpi = 300)
 
 cat("\n===== 3. SPECIES FOUND vs ESTIMATED (specpool) =====\n")
 print(specpool(mat, pool = info$year))
@@ -160,7 +161,7 @@ p_hab <- ggplot(pts, aes(NMDS1, NMDS2, colour = benthoscape, shape = year)) +
   labs(title = "SAB 12S eDNA (fish), 2023-2025 - stations by benthoscape", subtitle = sub,
        colour = "Benthoscape", shape = "Year") +
   theme_bw()
-ggsave("SAB_12S_NMDS_benthoscape.png", p_hab, width = 9, height = 6, dpi = 300)
+ggsave(file.path(out_dir, "SAB_12S_NMDS_benthoscape.png"), p_hab, width = 9, height = 6, dpi = 300)
 
 p_depth <- ggplot(pts, aes(NMDS1, NMDS2, colour = depth, shape = year)) +
   geom_point(size = 2.5) +
@@ -168,7 +169,7 @@ p_depth <- ggplot(pts, aes(NMDS1, NMDS2, colour = depth, shape = year)) +
   labs(title = "SAB 12S eDNA (fish), 2023-2025 - stations by depth", subtitle = sub,
        colour = "Depth (m)", shape = "Year") +
   theme_bw()
-ggsave("SAB_12S_NMDS_depth.png", p_depth, width = 8, height = 6, dpi = 300)
+ggsave(file.path(out_dir, "SAB_12S_NMDS_depth.png"), p_depth, width = 8, height = 6, dpi = 300)
 
 #PERMANOVA and PERMDISP (mapped stations with a depth)
 ok      <- info$benthoscape != "Not mapped" & !is.na(info$depth)
