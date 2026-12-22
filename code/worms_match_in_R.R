@@ -1,10 +1,10 @@
-#match the round 2 COI names to WoRMS
+#match the new COI names to WoRMS (round 3, after pool_SAB_COI_v8.R)
 
 #load libraries
 library(tidyverse)
 
-names_file <- "output/COI/SAB_COI_names_for_WoRMS_round2.txt"
-out_file   <- "data/WoRMS/round2_from_R_matched.xlsx"
+names_file <- "output/COI/SAB_COI_names_for_WoRMS_round3.txt"
+out_file   <- "data/WoRMS/round3_from_R_matched.xlsx"
 
 to_match <- readLines(names_file, warn = FALSE)[-1] #skip header
 to_match <- trimws(to_match[trimws(to_match) != ""])
